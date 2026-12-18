@@ -137,13 +137,13 @@ def build_blocks(server_code: str, server_is_partner: bool, test_output: str):
         (
             "toc",
             [
-                "1. Цель работы",
-                "2. Постановка задачи",
-                "3. Описание приложения",
-                "4. Код приложения на языке Python",
-                "5. Тестирование",
-                "6. Вывод",
-                "Список использованных источников",
+                ("1. Цель работы", "3"),
+                ("2. Постановка задачи", "3"),
+                ("3. Описание приложения", "4"),
+                ("4. Код приложения на языке Python", "8"),
+                ("5. Тестирование", "14"),
+                ("6. Вывод", "16"),
+                ("Список использованных источников", "16"),
             ],
         ),
         ("pagebreak",),
@@ -560,7 +560,7 @@ def render_markdown(blocks) -> str:
         elif kind == "numbered":
             out.extend(f"{i}. {item}" for i, item in enumerate(block[1], 1))
         elif kind == "toc":
-            out.extend(block[1])
+            out.extend(f"{title} — {page}" for title, page in block[1])
         elif kind == "caption":
             out.append(f"*{block[1]}*")
         elif kind == "code":
@@ -876,11 +876,16 @@ def build_docx(blocks, path) -> None:
             _set_run_font(r, FONT, 14)
 
         elif kind == "toc":
-            for item in block[1]:
+            from docx.enum.text import WD_TAB_ALIGNMENT, WD_TAB_LEADER
+
+            for title, page in block[1]:
                 p = doc.add_paragraph()
                 _format_paragraph(p, indent=0, line=1.5)
                 p.paragraph_format.left_indent = Cm(0.75)
-                r = p.add_run(item)
+                p.paragraph_format.tab_stops.add_tab_stop(
+                    Cm(16.4), WD_TAB_ALIGNMENT.RIGHT, WD_TAB_LEADER.DOTS
+                )
+                r = p.add_run(f"{title}\t{page}")
                 _set_run_font(r, FONT, 14)
 
         elif kind == "bullets":
