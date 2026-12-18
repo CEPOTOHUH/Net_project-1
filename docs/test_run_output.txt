@@ -1,0 +1,14 @@
+Pinging 127.0.0.1 via UDP on port 12000: 10 requests, timeout 1 s
+PING 1: reply PING 1 1797587102.575125, RTT = 0.0003 s
+PING 2: Request timed out
+PING 3: reply PING 3 1797587103.575865, RTT = 0.0016 s
+PING 4: reply PING 4 1797587103.575865, RTT = 0.0078 s
+PING 5: reply PING 5 1797587103.582100, RTT = 0.0028 s
+PING 6: Request timed out
+PING 7: Request timed out
+PING 8: reply PING 8 1797587105.592077, RTT = 0.0007 s
+PING 9: reply PING 9 1797587105.592077, RTT = 0.0064 s
+PING 10: reply PING 10 1797587105.596286, RTT = 0.0003 s
+--- Statistics ---
+Packets: sent = 10, received = 7, lost = 3 (30.0% loss)
+RTT (s): min = 0.0003, avg = 0.0028, max = 0.0078

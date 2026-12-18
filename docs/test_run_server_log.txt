@@ -1,0 +1,11 @@
+[server] UDP pinger ready on 0.0.0.0:12000 (loss threshold=4/10, seed=None)
+[server] 127.0.0.1:55952 -> sent reply 'PING 1 1797587102.575125' (24 bytes)
+[server] 127.0.0.1:55952 -> simulated packet loss
+[server] 127.0.0.1:55952 -> sent reply 'PING 3 1797587103.575865' (24 bytes)
+[server] 127.0.0.1:55952 -> sent reply 'PING 4 1797587103.575865' (24 bytes)
+[server] 127.0.0.1:55952 -> sent reply 'PING 5 1797587103.582100' (24 bytes)
+[server] 127.0.0.1:55952 -> simulated packet loss
+[server] 127.0.0.1:55952 -> simulated packet loss
+[server] 127.0.0.1:55952 -> sent reply 'PING 8 1797587105.592077' (24 bytes)
+[server] 127.0.0.1:55952 -> sent reply 'PING 9 1797587105.592077' (24 bytes)
+[server] 127.0.0.1:55952 -> sent reply 'PING 10 1797587105.596286' (25 bytes)

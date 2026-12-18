@@ -49,6 +49,10 @@ python client/udp_ping_client.py 127.0.0.1 --port 12000
 python -m unittest discover -s tests -v
 ```
 
+Всего 14 тестов: 10 тестов клиента (`tests/test_udp_ping_client.py`, мок
+UDP-сервера) и 4 теста сервера (`tests/test_server.py`). Результат последнего
+прогона: `Ran 14 tests in 2.216s — OK`.
+
 ## Документация
 
 * Протокол и критерии приёмки — [docs/protocol.md](docs/protocol.md)
