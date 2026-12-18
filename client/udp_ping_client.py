@@ -87,7 +87,7 @@ def ping_once(
 def format_result(result: PingResult) -> str:
     """Строка вывода для одного запроса."""
     if result.success and result.rtt is not None:
-        return f"PING {result.seq}: reply {result.message}, RTT = {result.rtt:.3f} s"
+        return f"PING {result.seq}: reply {result.message}, RTT = {result.rtt:.4f} s"
     return f"PING {result.seq}: Request timed out"
 
 
@@ -106,8 +106,8 @@ def format_statistics(results: Sequence[PingResult]) -> str:
     ]
     if rtts:
         lines.append(
-            f"RTT (s): min = {min(rtts):.3f}, avg = {sum(rtts) / len(rtts):.3f}, "
-            f"max = {max(rtts):.3f}"
+            f"RTT (s): min = {min(rtts):.4f}, avg = {sum(rtts) / len(rtts):.4f}, "
+            f"max = {max(rtts):.4f}"
         )
     else:
         lines.append("RTT (s): no replies")
